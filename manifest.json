@@ -1,0 +1,15 @@
+{
+  "name": "HXT Lab",
+  "version": "0.1.0",
+  "manifest_version": 1,
+  "description": "Laboratório de testes do HEXATOMBE Companion (descartável).",
+  "author": "HEXATOMBE",
+  "action": {
+    "title": "HXT Lab",
+    "icon": "https://laranjoputasso3000-maker.github.io/hexatombe-lab/icon.svg",
+    "popover": "https://laranjoputasso3000-maker.github.io/hexatombe-lab/lab.html",
+    "width": 420,
+    "height": 640
+  },
+  "background_url": "https://laranjoputasso3000-maker.github.io/hexatombe-lab/bg.html"
+}
