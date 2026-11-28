@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HXT Lab</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Metal+Mania&family=Oswald&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#111; --fg:#ddd; --mut:#888; --line:#2a2a2a; --card:#181818; --ok:#3fb950; --bad:#f85149; --mid:#d29922; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:13px/1.4 system-ui, sans-serif; }
+  header { position:sticky; top:0; z-index:5; background:#0b0b0b; border-bottom:1px solid var(--line); padding:8px 10px; }
+  h1 { font-size:14px; margin:0 0 4px; }
+  #who { color:var(--mut); font-size:11px; word-break:break-all; }
+  .bar { display:flex; flex-wrap:wrap; gap:4px; margin-top:6px; }
+  button { background:#262626; color:var(--fg); border:1px solid #3a3a3a; border-radius:4px; padding:5px 8px; font-size:12px; cursor:pointer; }
+  button:active { background:#333; }
+  button.run { background:#1f3a5f; border-color:#2f5a8f; }
+  button:disabled { opacity:.5; }
+  input, select { background:#0e0e0e; color:var(--fg); border:1px solid #333; border-radius:4px; padding:4px 6px; font-size:12px; }
+  input.w { width:100%; }
+  details.grp { border-bottom:1px solid var(--line); }
+  details.grp > summary { padding:8px 10px; font-weight:600; cursor:pointer; background:#141414; }
+  .t { margin:6px 8px; padding:8px; background:var(--card); border:1px solid var(--line); border-left:4px solid #444; border-radius:4px; }
+  .t.PASSOU { border-left-color:var(--ok); } .t.FALHOU { border-left-color:var(--bad); } .t.PARCIAL { border-left-color:var(--mid); }
+  .t h3 { margin:0 0 4px; font-size:13px; }
+  .id { font-family:monospace; background:#000; padding:1px 5px; border-radius:3px; }
+  .p { font-size:10px; padding:1px 5px; border-radius:3px; margin-left:4px; }
+  .P0 { background:#5a1a1a; } .P1 { background:#4a3a10; } .P2 { background:#222; }
+  .how, .ok { color:var(--mut); font-size:12px; margin:2px 0; }
+  .row { display:flex; gap:4px; align-items:center; margin-top:6px; flex-wrap:wrap; }
+  .row input { flex:1; min-width:100px; }
+  .res { margin-top:6px; white-space:pre-wrap; font-family:monospace; font-size:11px; color:#9ecbff; max-height:160px; overflow:auto; }
+  #logwrap { padding:8px; }
+  #log { width:100%; height:200px; background:#000; color:#9f9; font:11px monospace; border:1px solid #333; }
+  #touch { height:90px; margin:6px 0; border:1px dashed #555; display:flex; align-items:center; justify-content:center; color:var(--mut); touch-action:pan-y; }
+  #heavy { display:none; position:fixed; inset:0; pointer-events:none; opacity:.25; background:repeating-radial-gradient(circle at 30% 30%, #800 0 4px, #000 4px 9px); filter:blur(6px); animation:spin 4s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg) scale(1.4); } }
+  .fonts span { display:block; font-size:18px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>HXT Lab <span id="build" style="color:var(--mut);font-weight:normal"></span></h1>
+  <div id="who">carregando…</div>
+  <div class="bar">
+    <button id="b-copy">Copiar log</button>
+    <button id="b-json">Baixar JSON</button>
+    <button id="b-csv">Baixar CSV</button>
+    <button id="b-clear">Limpar itens do lab</button>
+    <button id="b-clearlog">Limpar log</button>
+  </div>
+  <div class="bar">
+    <input id="sheet" placeholder="id da ficha (I1/I2)" style="width:130px">
+    <button id="b-sum">Resumo P0</button>
+  </div>
+</header>
+<main id="tests"></main>
+<section id="logwrap">
+  <strong>Log (data | ID | resultado | detalhe)</strong>
+  <textarea id="log" readonly></textarea>
+</section>
+<div id="heavy"></div>
+<script src="config.js"></script>
+<script type="module" src="lab.js"></script>
+</body>
+</html>
