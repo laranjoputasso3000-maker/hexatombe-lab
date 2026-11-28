@@ -1,0 +1,14 @@
+{
+  "name": "HXT Lab (F3 sem background)",
+  "version": "0.1.0",
+  "manifest_version": 1,
+  "description": "Teste F3: sem background_url, para comparar recebimento de broadcast.",
+  "author": "HEXATOMBE",
+  "action": {
+    "title": "HXT Lab nobg",
+    "icon": "https://laranjoputasso3000-maker.github.io/hexatombe-lab/icon.svg",
+    "popover": "https://laranjoputasso3000-maker.github.io/hexatombe-lab/lab.html",
+    "width": 420,
+    "height": 640
+  }
+}

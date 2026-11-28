@@ -1,0 +1,17 @@
+{
+  "name": "HXT Site (A4/A5)",
+  "version": "0.1.0",
+  "manifest_version": 1,
+  "description": "Teste A4/A5: popover apontando direto para o site HEXATOMBE.",
+  "author": "HEXATOMBE",
+  "action": {
+    "title": "HEXATOMBE site",
+    "icon": "https://laranjoputasso3000-maker.github.io/hexatombe-lab/icon.svg",
+    "popover": "https://hexatombes.laranjoputasso3000.workers.dev",
+    "width": 420,
+    "height": 640
+  },
+  "permissions": [
+    { "name": "autoplay", "reason": "Teste A5: áudio e trilha do YouTube no site." }
+  ]
+}

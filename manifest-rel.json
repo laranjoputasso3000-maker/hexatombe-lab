@@ -1,0 +1,15 @@
+{
+  "name": "HXT Lab (A2 relativo)",
+  "version": "0.1.0",
+  "manifest_version": 1,
+  "description": "Teste A2: caminhos relativos ao manifesto.",
+  "author": "HEXATOMBE",
+  "action": {
+    "title": "HXT Lab rel",
+    "icon": "icon.svg",
+    "popover": "lab.html",
+    "width": 420,
+    "height": 640
+  },
+  "background_url": "bg.html"
+}
