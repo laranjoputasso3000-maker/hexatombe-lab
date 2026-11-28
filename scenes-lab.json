@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "scenes": [
+    {
+      "id": "lab-a",
+      "name": "Cena A (mapa 2k + 6 tokens)",
+      "map": { "url": "maps/map-2k.webp", "width": 2048, "height": 1448, "dpi": 140 },
+      "tokens": [
+        { "id": "jonas", "name": "Jonas", "url": "tokens/jonas-base.webp", "width": 300, "height": 300, "x": -400, "y": -200 },
+        { "id": "dalmo", "name": "Dalmo", "url": "tokens/token-square-300.webp", "width": 300, "height": 300, "x": -200, "y": -200 },
+        { "id": "ana", "name": "ANA", "url": "tokens/token-portrait-05.webp", "width": 300, "height": 600, "x": 0, "y": -200 },
+        { "id": "cacador", "name": "Caçador", "url": "tokens/token-portrait-08.webp", "width": 320, "height": 400, "x": 200, "y": -200 },
+        { "id": "t5", "name": "Transp.", "url": "tokens/token-transparent.webp", "width": 300, "height": 300, "x": 400, "y": -200 },
+        { "id": "t6", "name": "Opaco", "url": "tokens/token-opaque.jpg", "width": 300, "height": 300, "x": 600, "y": -200 }
+      ]
+    },
+    {
+      "id": "lab-b",
+      "name": "Cena B (mapa 2k + 6 tokens)",
+      "map": { "url": "maps/map-2k.png", "width": 2048, "height": 1448, "dpi": 140 },
+      "tokens": [
+        { "id": "jonas", "name": "Jonas (machucado)", "url": "tokens/jonas-machucado.webp", "width": 300, "height": 300, "x": -400, "y": 200 },
+        { "id": "dalmo", "name": "Dalmo", "url": "tokens/token-square-300.webp", "width": 300, "height": 300, "x": -200, "y": 200 },
+        { "id": "ana", "name": "ANA", "url": "tokens/token-portrait-05.webp", "width": 300, "height": 600, "x": 0, "y": 200 },
+        { "id": "cacador", "name": "Caçador", "url": "tokens/token-portrait-08.webp", "width": 320, "height": 400, "x": 200, "y": 200 },
+        { "id": "t5", "name": "Transp.", "url": "tokens/token-transparent.webp", "width": 300, "height": 300, "x": 400, "y": 200 },
+        { "id": "t6", "name": "Opaco", "url": "tokens/token-opaque.jpg", "width": 300, "height": 300, "x": 600, "y": 200 }
+      ]
+    }
+  ]
+}
