@@ -27,4 +27,10 @@ window.HXT_CONFIG = {
 
   // SDK do Owlbear (versão fixa)
   SDK_URL: 'https://esm.sh/@owlbear-rodeo/sdk@3.1.0',
+  // tentadas em ordem se a primeira falhar
+  SDK_FALLBACKS: [
+    'https://cdn.jsdelivr.net/npm/@owlbear-rodeo/sdk@3.1.0/+esm',
+    'https://esm.sh/@owlbear-rodeo/sdk@3.0.0',
+    'https://cdn.jsdelivr.net/npm/@owlbear-rodeo/sdk@3.0.0/+esm',
+  ],
 };

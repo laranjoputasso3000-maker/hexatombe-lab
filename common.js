@@ -1,8 +1,22 @@
 // Núcleo compartilhado entre painel (lab.js) e background (bg.js).
 const cfg = window.HXT_CONFIG;
-const SDK = await import(cfg.SDK_URL);
+const boot = (s) => { try { window.__boot && window.__boot(s); } catch (e) {} };
+let SDK = null;
+for (const u of [cfg.SDK_URL, ...(cfg.SDK_FALLBACKS || [])]) {
+  try {
+    boot('carregando SDK: ' + u);
+    SDK = await import(u);
+    if (!SDK || !(SDK.default || SDK.OBR)) throw new Error('módulo sem export default (chaves: ' + Object.keys(SDK || {}).join(',') + ')');
+    boot('SDK ok: ' + u);
+    break;
+  } catch (e) {
+    boot('FALHOU ' + u + ' → ' + (e && e.message ? e.message : e));
+    SDK = null;
+  }
+}
+if (!SDK) throw new Error('Nenhuma URL do SDK carregou. Veja as linhas acima.');
 
-export const OBR = SDK.default;
+export const OBR = SDK.default || SDK.OBR;
 export const { buildImage, buildShape, buildImageUpload, buildSceneUpload } = SDK;
 export { cfg };
 
@@ -15,7 +29,12 @@ export const uid = () => Math.random().toString(36).slice(2, 9);
 export const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 export const absUrl = (base, p) => base.replace(/\/$/, '') + '/' + p.replace(/^\//, '');
 export const labUrl = (p) => absUrl(cfg.ASSETS_BASE, '_lab/' + p);
-export const ready = () => new Promise((res) => OBR.onReady(res));
+export const ready = () =>
+  new Promise((res, rej) => {
+    boot('aguardando OBR.onReady…');
+    const t = setTimeout(() => rej(new Error('OBR.onReady não disparou em 10s (a página está dentro do Owlbear?)')), 10000);
+    OBR.onReady(() => { clearTimeout(t); boot('OBR pronto'); res(); });
+  });
 export const errStr = (e) => (e && (e.name ? e.name + ': ' : '') + (e.message || e)) || String(e);
 
 export function guessMime(u) {

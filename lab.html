@@ -62,6 +62,21 @@
   <textarea id="log" readonly></textarea>
 </section>
 <div id="heavy"></div>
+<script>
+  // diagnóstico: mostra erros e etapas de carga na tela
+  (function () {
+    var lines = [];
+    function paint(s) {
+      lines.push(s);
+      var w = document.getElementById('who'), l = document.getElementById('log');
+      if (w) { w.style.color = '#f85149'; w.textContent = lines.slice(-3).join(' | '); }
+      if (l) { l.value = lines.join('\n'); }
+    }
+    window.__boot = function (s) { lines.push(new Date().toISOString().slice(11, 19) + ' ' + s); var l = document.getElementById('log'); if (l) l.value = lines.join('\n'); };
+    window.addEventListener('error', function (e) { paint('ERRO: ' + (e.message || 'falha ao carregar módulo') + (e.filename ? ' @' + e.filename.split('/').pop() + ':' + e.lineno : '')); });
+    window.addEventListener('unhandledrejection', function (e) { paint('ERRO: ' + (e.reason && e.reason.message ? e.reason.message : e.reason)); });
+  })();
+</script>
 <script src="config.js"></script>
 <script type="module" src="lab.js"></script>
 </body>
